@@ -37,6 +37,28 @@ Inspect the running system:
     ros2 topic echo /temperature
     ros2 topic hz /temperature
 
+## Record and replay (rosbag)
+
+Record the temperature topic and replay it with the publisher stopped:
+
+    ros2 bag record -o temp_run --topics /temperature
+    ros2 bag play temp_run
+
+The subscriber receives the recorded data exactly as it did live.
+
+## TF frames
+
+Static transforms for a small frame tree (base_link -> sensor -> marker, and base_link -> gripper):
+
+    ros2 run tf2_ros static_transform_publisher --x 1 --y 0 --z 0.5 --frame-id base_link --child-frame-id sensor
+    ros2 run tf2_ros static_transform_publisher --x 0.5 --y 0 --z 1.0 --frame-id base_link --child-frame-id gripper
+    ros2 run tf2_ros static_transform_publisher --x 0 --y 0 --z 0.2 --frame-id sensor --child-frame-id marker
+    ros2 run tf2_ros tf2_echo base_link marker
+    ros2 run tf2_tools view_frames
+
+![TF tree in RViz](docs/tf_rviz.png)
+![TF tree from view_frames](docs/tf_tree.png)
+
 ## What this covers
 
 Nodes, topics, std_msgs/Float32, timers and callbacks, colcon builds, entry points in setup.py.
@@ -44,7 +66,7 @@ Nodes, topics, std_msgs/Float32, timers and callbacks, colcon builds, entry poin
 ## Roadmap
 
 - [x] Parameters and a launch file
-- [ ] rosbag recording and replay
-- [ ] TF frames
+- [x] rosbag recording and replay
+- [x] TF frames
 - [ ] Serial bridge to bring real ESP32 and MPU6050 sensor data into ROS 2
 - [ ] Short GIF of the nodes running
