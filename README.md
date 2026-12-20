@@ -26,6 +26,11 @@ Then in two terminals:
     ros2 run fake_sensor temp_publisher
     ros2 run fake_sensor temp_subscriber
 
+    Or start both nodes with one command:
+
+        ros2 launch fake_sensor 
+    fake_sensor.launch.py
+
 Inspect the running system:
 
     ros2 topic list -t
@@ -38,7 +43,7 @@ Nodes, topics, std_msgs/Float32, timers and callbacks, colcon builds, entry poin
 
 ## Roadmap
 
-- [ ] Parameters and a launch file
+- [x] Parameters and a launch file
 - [ ] rosbag recording and replay
 - [ ] TF frames
 - [ ] Serial bridge to bring real ESP32 and MPU6050 sensor data into ROS 2
